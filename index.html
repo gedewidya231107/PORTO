@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gede Widya - Motivator Gen Z</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        // Google-inspired color palette
+                        gblue: {
+                            50: '#e8f0fe',
+                            100: '#d2e3fc',
+                            500: '#4285f4', // Primary Google Blue
+                            600: '#1a73e8',
+                            700: '#174ea6',
+                            900: '#1967d2',
+                        },
+                        gyellow: {
+                            50: '#fef7e0',
+                            100: '#feefc3',
+                            400: '#fbbc04', // Primary Google Yellow
+                            500: '#f9ab00',
+                            600: '#f29900',
+                        },
+                        gdark: '#202124',
+                        gtext: '#3c4043',
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Styles for extra polish */
+        body {
+            color: #3c4043;
+            background-color: #f8f9fa;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(66, 133, 244, 0.15), 0 8px 10px -6px rgba(66, 133, 244, 0.1);
+            border-color: #4285f4;
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 40%;
+            height: 4px;
+            background-color: #fbbc04; /* Yellow underline */
+            border-radius: 2px;
+        }
+        
+        /* Utility to hide elements before animation */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-gyellow-100 selection:text-gblue-700">
+
+    <nav class="fixed w-full z-50 glass-effect transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center gap-2 group">
+                        <div class="w-10 h-10 rounded-full bg-gblue-500 text-white flex items-center justify-center font-bold text-xl group-hover:bg-gyellow-400 group-hover:text-gdark transition-colors duration-300">
+                            W
+                        </div>
+                        <span class="font-bold text-xl tracking-tight text-gdark group-hover:text-gblue-600 transition-colors duration-300">Motivator <span class="text-gyellow-500">Gen Z</span></span>
+                    </a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#beranda" class="text-gtext hover:text-gblue-600 font-medium transition-colors">Beranda</a>
+                    <a href="#tentang" class="text-gtext hover:text-gblue-600 font-medium transition-colors">Tentang Saya</a>
+                    <a href="#organisasi" class="text-gtext hover:text-gblue-600 font-medium transition-colors">Organisasi</a>
+                    <a href="#prestasi" class="text-gtext hover:text-gblue-600 font-medium transition-colors">Prestasi</a>
+                    <a href="#kontak" class="px-5 py-2.5 rounded-full bg-gblue-500 text-white font-medium hover:bg-gblue-600 shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">Hubungi Saya</a>
+                </div>
+
+                <div class="flex md:hidden items-center">
+                    <button id="mobile-menu-btn" class="text-gtext hover:text-gblue-600 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-1 sm:px-3 flex flex-col">
+                <a href="#beranda" class="block px-3 py-3 rounded-md text-base font-medium text-gtext hover:text-gblue-600 hover:bg-gblue-50">Beranda</a>
+                <a href="#tentang" class="block px-3 py-3 rounded-md text-base font-medium text-gtext hover:text-gblue-600 hover:bg-gblue-50">Tentang Saya</a>
+                <a href="#organisasi" class="block px-3 py-3 rounded-md text-base font-medium text-gtext hover:text-gblue-600 hover:bg-gblue-50">Organisasi</a>
+                <a href="#prestasi" class="block px-3 py-3 rounded-md text-base font-medium text-gtext hover:text-gblue-600 hover:bg-gblue-50">Prestasi</a>
+                <a href="#kontak" class="block px-3 py-3 mt-2 rounded-md text-base font-medium bg-gblue-50 text-gblue-600 text-center">Hubungi Saya</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="beranda" class="pt-32 pb-20 lg:pt-48 lg:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-8 min-h-screen">
+        
+        <div class="w-full lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left animate-fade-in-up">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gyellow-50 border border-gyellow-100 text-gyellow-600 font-medium text-sm mb-6">
+                <span class="relative flex h-3 w-3">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gyellow-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-3 w-3 bg-gyellow-500"></span>
+                </span>
+                Motivator Gen Z
+            </div>
+            
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gdark leading-tight mb-6">
+                Halo, Saya <br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-gblue-600 to-gblue-400">Gede Widya</span>
+            </h1>
+            
+            <p class="text-lg sm:text-xl text-gtext mb-8 max-w-2xl font-light leading-relaxed">
+                "Menjadi seorang kreator itu adalah salah satu mimpi saya. Menurut saya seorang kreator bukan hanya sekedar siapa yang pintar mengedit tapi kreator adalah siapa yang lebih pandai berinteraksi kepada seseorang."
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                <a href="#tentang" class="px-8 py-4 rounded-full bg-gblue-500 text-white font-semibold hover:bg-gblue-600 shadow-lg shadow-gblue-500/30 transition-all transform hover:-translate-y-1 text-center flex items-center justify-center gap-2">
+                    Kenali Saya <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="https://www.instagram.com/gede.widyaa?igsi=amduYWZrNTE0Y3lq" target="_blank" rel="noopener noreferrer" class="px-8 py-4 rounded-full bg-white text-gtext font-semibold border border-gray-200 hover:border-gblue-200 hover:bg-gblue-50 transition-all text-center flex items-center justify-center gap-2 group">
+                    <i class="fab fa-instagram text-xl group-hover:text-[#E1306C] transition-colors"></i> Follow Instagram
+                </a>
+            </div>
+        </div>
+
+        <div class="w-full lg:w-1/2 flex justify-center lg:justify-end">
+            <div class="relative w-72 h-72 sm:w-96 sm:h-96 lg:w-[450px] lg:h-[450px]">
+                <div class="absolute inset-0 bg-gblue-500 rounded-full translate-x-4 translate-y-4 opacity-20"></div>
+                <div class="absolute inset-0 bg-gyellow-400 rounded-full -translate-x-4 -translate-y-4 opacity-20"></div>
+                
+                <div class="absolute inset-0 rounded-full border-4 border-white shadow-2xl overflow-hidden bg-gray-100 flex items-center justify-center">
+                    <img src="FOTO 1.JPG.jpeg" alt="I Putu Gede Widya Adnyana" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='https://placehold.co/600x600/4285f4/ffffff?text=Gede+Widya';">
+                </div>
+                
+                <div class="absolute bottom-4 right-4 bg-white p-3 rounded-2xl shadow-xl flex items-center gap-3 animate-bounce" style="animation-duration: 3s;">
+                    <div class="w-10 h-10 rounded-full bg-gyellow-100 flex items-center justify-center text-gyellow-600">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 font-medium">Putra Terbaik</p>
+                        <p class="text-sm font-bold text-gdark">FMIPA 2026</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tentang" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-gdark section-title">Identitas Pribadi</h2>
+                <p class="mt-6 text-gtext max-w-2xl mx-auto">Informasi singkat mengenai diri saya dan latar belakang pendidikan yang sedang saya tempuh.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 rounded-3xl p-8 border border-gray-100 card-hover animate-on-scroll">
+                    <div class="w-14 h-14 rounded-2xl bg-gblue-100 flex items-center justify-center text-gblue-600 text-2xl mb-6">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gdark mb-2">Nama Lengkap</h3>
+                    <p class="text-gtext font-medium">I Putu Gede Widya Adnyana</p>
+                    <p class="text-sm text-gray-500 mt-2">Panggilan: Gede Widya</p>
+                </div>
+
+                <div class="bg-gray-50 rounded-3xl p-8 border border-gray-100 card-hover animate-on-scroll" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-gyellow-100 flex items-center justify-center text-gyellow-600 text-2xl mb-6">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gdark mb-2">Usia</h3>
+                    <p class="text-gtext font-medium text-2xl">18 Tahun</p>
+                    <p class="text-sm text-gray-500 mt-2">Generasi Z</p>
+                </div>
+
+                <div class="bg-gray-50 rounded-3xl p-8 border border-gray-100 card-hover animate-on-scroll" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-green-100 flex items-center justify-center text-green-600 text-2xl mb-6">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gdark mb-2">Pendidikan Saat Ini</h3>
+                    <p class="text-gtext font-medium">Universitas Udayana</p>
+                    <p class="text-sm text-gray-600 mt-1">Fakultas Matematika dan Ilmu Pengetahuan Alam</p>
+                    <div class="mt-3 inline-block px-3 py-1 bg-white border border-gray-200 rounded-full text-xs font-semibold text-gdark">
+                        Program Studi Matematika
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="organisasi" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 animate-on-scroll">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gdark section-title">Pengalaman Organisasi</h2>
+                    <p class="mt-6 text-gtext max-w-xl">Membangun karakter dan relasi melalui berbagai kegiatan keorganisasian dari tingkat sekolah hingga provinsi.</p>
+                </div>
+                <div class="mt-6 md:mt-0">
+                    <span class="inline-flex items-center gap-2 px-4 py-2 bg-gblue-100 text-gblue-700 rounded-full text-sm font-semibold">
+                        <i class="fas fa-users"></i> 6 Organisasi
+                    </span>
+                </div>
+            </div>
+
+            <div class="relative border-l-2 border-gblue-200 ml-3 md:ml-6 space-y-12">
+                
+                <div class="relative pl-8 md:pl-0 group animate-on-scroll">
+                    <div class="md:flex items-center justify-between">
+                        <div class="md:w-5/12 text-left md:text-right md:pr-10 mb-2 md:mb-0 hidden md:block">
+                            <span class="text-gblue-600 font-bold">2024 - 2025</span>
+                        </div>
+                        <div class="absolute left-[-9px] md:left-1/2 md:-ml-[9px] top-1 w-4 h-4 rounded-full bg-gblue-500 border-4 border-white shadow group-hover:scale-150 group-hover:bg-gyellow-400 transition-all duration-300 z-10"></div>
+                        <div class="md:w-5/12 md:pl-10 relative">
+                            <span class="text-gblue-600 font-bold block md:hidden mb-2">2024 - 2025</span>
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 card-hover relative before:absolute before:top-4 before:-left-3 before:w-3 before:h-3 before:bg-white before:border-l before:border-b before:border-gray-100 before:rotate-45 hidden md:block md:before:block"></div>
+                            
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 card-hover md:mt-0">
+                                <h3 class="text-xl font-bold text-gdark mb-1">Bali Education Ambassador</h3>
+                                <div class="text-gyellow-600 font-medium text-sm mb-3">High School Ambassador</div>
+                                <p class="text-gtext text-sm leading-relaxed">Mengemban tugas sebagai Duta Pendidikan Bali, Putra Best Personality High School Ambassador 2024.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative pl-8 md:pl-0 group animate-on-scroll">
+                    <div class="md:flex items-center justify-between flex-row-reverse">
+                        <div class="md:w-5/12 text-left md:pl-10 mb-2 md:mb-0 hidden md:block">
+                            <span class="text-gblue-600 font-bold">2021 - 2022</span>
+                        </div>
+                        <div class="absolute left-[-9px] md:left-1/2 md:-ml-[9px] top-1 w-4 h-4 rounded-full bg-gray-300 border-4 border-white shadow group-hover:scale-150 group-hover:bg-gblue-500 transition-all duration-300 z-10"></div>
+                        <div class="md:w-5/12 md:pr-10 relative">
+                            <span class="text-gblue-600 font-bold block md:hidden mb-2">2021 - 2022</span>
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 card-hover md:text-right">
+                                <h3 class="text-xl font-bold text-gdark mb-1">Ketua OSIS</h3>
+                                <div class="text-gray-500 font-medium text-sm mb-3">SMPN 3 Mengwi</div>
+                                <p class="text-gtext text-sm leading-relaxed">Menjadi Ketua OSIS SMPN 3 Mengwi selama 1 Periode kepengurusan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative pl-8 md:pl-0 group animate-on-scroll">
+                    <div class="md:flex items-center justify-between">
+                        <div class="md:w-5/12 text-left md:text-right md:pr-10 mb-2 md:mb-0 hidden md:block">
+                            <span class="text-gblue-600 font-bold">2023 - 2025</span>
+                        </div>
+                        <div class="absolute left-[-9px] md:left-1/2 md:-ml-[9px] top-1 w-4 h-4 rounded-full bg-gray-300 border-4 border-white shadow group-hover:scale-150 group-hover:bg-gblue-500 transition-all duration-300 z-10"></div>
+                        <div class="md:w-5/12 md:pl-10 relative">
+                            <span class="text-gblue-600 font-bold block md:hidden mb-2">2023 - 2025</span>
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 card-hover">
+                                <h3 class="text-xl font-bold text-gdark mb-1">OSIS SMAN 1 Kuta Utara</h3>
+                                <div class="text-gray-500 font-medium text-sm mb-3">Wakil Ketua & Sekretariat Bidang 8</div>
+                                <p class="text-gtext text-sm leading-relaxed">Sebagai sekretariat bidang 8 pada Periode 1 OSIS SAKURA, dan dipercaya sebagai Wakil Ketua pada Periode 2 OSIS SAKURA.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative pl-8 md:pl-0 group animate-on-scroll">
+                    <div class="md:flex items-center justify-between flex-row-reverse">
+                        <div class="md:w-5/12 text-left md:pl-10 mb-2 md:mb-0 hidden md:block">
+                            <span class="text-gblue-600 font-bold">2023 - 2024</span>
+                        </div>
+                        <div class="absolute left-[-9px] md:left-1/2 md:-ml-[9px] top-1 w-4 h-4 rounded-full bg-gray-300 border-4 border-white shadow group-hover:scale-150 group-hover:bg-gblue-500 transition-all duration-300 z-10"></div>
+                        <div class="md:w-5/12 md:pr-10 relative">
+                            <span class="text-gblue-600 font-bold block md:hidden mb-2">2023 - 2024</span>
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 card-hover md:text-right">
+                                <h3 class="text-xl font-bold text-gdark mb-1">Pengurus Inti Paskibra</h3>
+                                <div class="text-gray-500 font-medium text-sm mb-3">SMAN 1 Kuta Utara</div>
+                                <p class="text-gtext text-sm leading-relaxed">Menjabat sebagai sekretaris 2 Paskibra SMAN 1 Kuta Utara.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative pl-8 md:pl-0 group animate-on-scroll">
+                    <div class="md:flex items-center justify-between">
+                        <div class="md:w-5/12 text-left md:text-right md:pr-10 mb-2 md:mb-0 hidden md:block">
+                            <span class="text-gblue-600 font-bold">2024 - 2025</span>
+                        </div>
+                        <div class="absolute left-[-9px] md:left-1/2 md:-ml-[9px] top-1 w-4 h-4 rounded-full bg-gray-300 border-4 border-white shadow group-hover:scale-150 group-hover:bg-gblue-500 transition-all duration-300 z-10"></div>
+                        <div class="md:w-5/12 md:pl-10 relative">
+                            <span class="text-gblue-600 font-bold block md:hidden mb-2">2024 - 2025</span>
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 card-hover">
+                                <h3 class="text-xl font-bold text-gdark mb-1">Kader Pelestari Budaya Kab. Badung</h3>
+                                <div class="text-gray-500 font-medium text-sm mb-3">Koordinator Umum</div>
+                                <p class="text-gtext text-sm leading-relaxed">Bertanggung jawab sebagai Koordinator Umum Kader Pelestari Budaya Kabupaten Badung periode 2024-2025.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative pl-8 md:pl-0 group animate-on-scroll">
+                    <div class="md:flex items-center justify-between flex-row-reverse">
+                        <div class="md:w-5/12 text-left md:pl-10 mb-2 md:mb-0 hidden md:block">
+                            <span class="text-gblue-600 font-bold">2024 - 2025</span>
+                        </div>
+                        <div class="absolute left-[-9px] md:left-1/2 md:-ml-[9px] top-1 w-4 h-4 rounded-full bg-gray-300 border-4 border-white shadow group-hover:scale-150 group-hover:bg-gblue-500 transition-all duration-300 z-10"></div>
+                        <div class="md:w-5/12 md:pr-10 relative">
+                            <span class="text-gblue-600 font-bold block md:hidden mb-2">2024 - 2025</span>
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 card-hover md:text-right">
+                                <h3 class="text-xl font-bold text-gdark mb-1">Kader Pelestari Budaya Prov. Bali</h3>
+                                <div class="text-gray-500 font-medium text-sm mb-3">Anggota</div>
+                                <p class="text-gtext text-sm leading-relaxed">Sebagai Anggota aktif Kader Pelestari Budaya Provinsi Bali Periode 2024-2025.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-gblue-200 -ml-[1px] -z-10 h-full" style="transform: translateY(-5%);"></div>
+        </div>
+    </section>
+
+    <section id="prestasi" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-gdark section-title">Pencapaian & Prestasi</h2>
+                <p class="mt-6 text-gtext max-w-2xl mx-auto">Dedikasi dan kerja keras yang membuahkan hasil di berbagai bidang kompetisi dan acara.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                
+                <div class="bg-gradient-to-br from-gblue-50 to-white rounded-3xl p-8 border border-gblue-100 card-hover animate-on-scroll lg:col-span-2">
+                    <div class="flex items-center gap-4 mb-6 border-b border-gblue-100 pb-4">
+                        <div class="w-12 h-12 rounded-full bg-gblue-500 text-white flex items-center justify-center text-xl shadow-md">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gdark">Prestasi Universitas Udayana</h3>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-star text-gyellow-500 mt-1"></i>
+                            <div>
+                                <span class="font-semibold text-gdark block">Putra Terbaik PKKMB Prabu FMIPA Tahun 2026</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 border border-gray-200 card-hover animate-on-scroll">
+                    <div class="flex items-center gap-4 mb-6 border-b border-gray-100 pb-4">
+                        <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-xl">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gdark">Debate Competition</h3>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 bg-gray-50 p-3 rounded-xl">
+                            <div class="text-gyellow-500 text-xl"><i class="fas fa-trophy"></i></div>
+                            <div>
+                                <span class="font-semibold text-gdark block">Juara 1</span>
+                                <span class="text-sm text-gtext">Lomba Debat Bahasa Bali Tingkat Kabupaten Badung</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3 bg-gray-50 p-3 rounded-xl">
+                            <div class="text-gyellow-500 text-xl"><i class="fas fa-trophy"></i></div>
+                            <div>
+                                <span class="font-semibold text-gdark block">Juara 1</span>
+                                <span class="text-sm text-gtext">Lomba Debat Bahasa Bali Tingkat Provinsi Bali</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3 bg-gray-50 p-3 rounded-xl">
+                            <div class="text-gray-400 text-xl"><i class="fas fa-medal"></i></div>
+                            <div>
+                                <span class="font-semibold text-gdark block">Juara 2</span>
+                                <span class="text-sm text-gtext">Lomba Debat Bahasa Indonesia Tingkat Nasional</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 border border-gray-200 card-hover animate-on-scroll" style="transition-delay: 100ms;">
+                    <div class="flex items-center gap-4 mb-6 border-b border-gray-100 pb-4">
+                        <div class="w-12 h-12 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xl">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gdark">Science Competition</h3>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 bg-gray-50 p-3 rounded-xl">
+                            <div class="text-gyellow-500 text-xl"><i class="fas fa-trophy"></i></div>
+                            <div>
+                                <span class="font-semibold text-gdark block">Juara 1</span>
+                                <span class="text-sm text-gtext">Olimpiade Matematika Tingkat SMP</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3 bg-gray-50 p-3 rounded-xl">
+                            <div class="text-gyellow-500 text-xl"><i class="fas fa-award"></i></div>
+                            <div>
+                                <span class="font-semibold text-gdark block">Medali Emas</span>
+                                <span class="text-sm text-gtext">Olimpiade Matematika Tingkat Nasional</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 border border-gray-200 card-hover animate-on-scroll md:col-span-2">
+                    <div class="flex items-center gap-4 mb-6 border-b border-gray-100 pb-4">
+                        <div class="w-12 h-12 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center text-xl">
+                            <i class="fas fa-microphone-alt"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gdark">Master of Ceremony (MC)</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-gray-50 p-4 rounded-xl text-center hover:bg-purple-50 transition-colors">
+                            <i class="fas fa-bullhorn text-purple-400 text-2xl mb-2"></i>
+                            <p class="text-sm font-medium text-gdark">Event Bulan Bahasa<br>SMAN 1 Kuta Utara</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl text-center hover:bg-purple-50 transition-colors">
+                            <i class="fas fa-gift text-purple-400 text-2xl mb-2"></i>
+                            <p class="text-sm font-medium text-gdark">Event Doorprize HUT<br>SMAN 1 Kuta Utara</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl text-center hover:bg-purple-50 transition-colors">
+                            <i class="fas fa-flag text-purple-400 text-2xl mb-2"></i>
+                            <p class="text-sm font-medium text-gdark">Event Bulan Bung Karno<br>SMAN 1 Kuta Utara</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" class="py-24 bg-gdark text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-72 h-72 rounded-full bg-gblue-600 opacity-20 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-72 h-72 rounded-full bg-gyellow-500 opacity-20 blur-3xl"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center animate-on-scroll">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Mari Terhubung!</h2>
+            <p class="text-gray-400 mb-12 max-w-2xl mx-auto">Tertarik untuk berkolaborasi, mengundang sebagai pembicara, atau sekadar berdiskusi? Jangan ragu untuk menghubungi saya melalui kontak di bawah ini.</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <button onclick="copyText('0881038655349')" class="group relative flex items-center justify-center gap-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/10 px-8 py-4 rounded-2xl transition-all w-full sm:w-auto overflow-hidden">
+                    <i class="fab fa-whatsapp text-2xl text-green-400"></i>
+                    <div class="text-left">
+                        <div class="text-xs text-gray-400 uppercase tracking-wider">WhatsApp</div>
+                        <div class="font-medium">0881038655349</div>
+                    </div>
+                    <div class="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-md text-sm font-bold copy-overlay">
+                        Klik untuk Copy
+                    </div>
+                </button>
+
+                <button onclick="copyText('iputugede2020@gmail.com')" class="group relative flex items-center justify-center gap-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/10 px-8 py-4 rounded-2xl transition-all w-full sm:w-auto overflow-hidden">
+                    <i class="fas fa-envelope text-2xl text-red-400"></i>
+                    <div class="text-left">
+                        <div class="text-xs text-gray-400 uppercase tracking-wider">Email</div>
+                        <div class="font-medium">iputugede2020@gmail.com</div>
+                    </div>
+                    <div class="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-md text-sm font-bold copy-overlay">
+                        Klik untuk Copy
+                    </div>
+                </button>
+            </div>
+
+            <div class="mt-12 pt-12 border-t border-white/10">
+                <a href="https://www.instagram.com/gede.widyaa?igsi=amduYWZrNTE0Y3lq" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-white/5 hover:bg-gradient-to-tr hover:from-yellow-400 hover:via-red-500 hover:to-purple-500 border border-white/10 hover:border-transparent transition-all transform hover:scale-110">
+                    <i class="fab fa-instagram text-2xl"></i>
+                </a>
+                <p class="mt-4 text-gray-500 text-sm">@gede.widyaa</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black py-8 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-500 text-sm">
+                &copy; <span id="year"></span> Gede Widya (Motivator Gen Z). All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <div id="toast" class="fixed bottom-5 right-5 transform translate-y-20 opacity-0 bg-gblue-600 text-white px-6 py-3 rounded-xl shadow-lg transition-all duration-300 z-50 flex items-center gap-3 pointer-events-none">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Tersalin ke clipboard!</span>
+    </div>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = btn.querySelector('i');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            if(menu.classList.contains('hidden')){
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-sm', 'bg-white/95');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.remove('shadow-sm', 'bg-white/95');
+                navbar.classList.add('bg-transparent');
+            }
+        });
+
+        // Scroll Animation Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target); // Run once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Copy to clipboard function
+        function copyText(text) {
+            // Create a temporary textarea element
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            
+            // Avoid scrolling to bottom
+            textArea.style.top = "0";
+            textArea.style.left = "0";
+            textArea.style.position = "fixed";
+
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                if(successful) {
+                    showToast(text + " tersalin!");
+                }
+            } catch (err) {
+                console.error('Oops, unable to copy', err);
+            }
+
+            document.body.removeChild(textArea);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            
+            msgEl.textContent = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
